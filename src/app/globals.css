@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  min-height: 100vh;
+}
+
+@layer components {
+  .concert-page-bg {
+    @apply bg-base-200 relative;
+  }
+
+  .concert-card {
+    @apply bg-base-100 shadow-md border border-base-300 rounded-box overflow-hidden;
+    @apply transition-shadow duration-200 hover:shadow-lg;
+  }
+
+  .concert-card::before {
+    content: "";
+    @apply block h-1 w-full bg-gradient-to-r from-primary via-secondary to-accent;
+  }
+
+  .concert-card-body {
+    @apply card-body gap-4;
+  }
+
+  .concert-tip-panel {
+    @apply rounded-xl border border-primary/20 bg-gradient-to-br from-primary/5 via-base-100 to-secondary/5 p-4 space-y-3 shadow-sm;
+  }
+
+  .concert-experience-panel {
+    @apply rounded-xl border-2 border-dashed border-primary/25 bg-base-200/40 p-4 sm:p-5 space-y-5;
+  }
+
+  .fun-card-good {
+    @apply border-l-4 border-l-success;
+  }
+
+  .fun-card-mid {
+    @apply border-l-4 border-l-warning;
+  }
+
+  .fun-card-low {
+    @apply border-l-4 border-l-error;
+  }
+
+  .stat-card-accent {
+    @apply stat bg-base-100 shadow-md border border-base-300 rounded-box p-4 relative overflow-hidden;
+  }
+
+  .stat-card-accent::after {
+    content: "";
+    @apply absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary/80 to-secondary/80;
+  }
+
+  .ticket-card {
+    @apply relative;
+  }
+
+  .ticket-card::before,
+  .ticket-card::after {
+    content: "";
+    @apply absolute top-14 w-4 h-4 rounded-full bg-base-200;
+  }
+
+  .ticket-card::before {
+    left: -0.5rem;
+  }
+
+  .ticket-card::after {
+    right: -0.5rem;
+  }
+
+  .chip-select {
+    @apply transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98];
+  }
+}
+
+@layer utilities {
+  .equalizer {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 1.1rem;
+    @apply text-primary;
+  }
+
+  .equalizer span {
+    display: block;
+    width: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    animation: eq-pulse 0.85s ease-in-out infinite;
+  }
+
+  .equalizer span:nth-child(1) {
+    animation-delay: 0s;
+    height: 35%;
+  }
+  .equalizer span:nth-child(2) {
+    animation-delay: 0.12s;
+    height: 65%;
+  }
+  .equalizer span:nth-child(3) {
+    animation-delay: 0.24s;
+    height: 45%;
+  }
+  .equalizer span:nth-child(4) {
+    animation-delay: 0.36s;
+    height: 80%;
+  }
+  .equalizer span:nth-child(5) {
+    animation-delay: 0.48s;
+    height: 55%;
+  }
+}
+
+@keyframes eq-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
